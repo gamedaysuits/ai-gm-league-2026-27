@@ -1,10 +1,10 @@
 {
  "schema_version": 1,
- "generated_at": "2026-11-29T18:46:47.487Z",
- "as_of": "2026-11-29",
- "ledger_head_seq": 1518,
- "days_scored": 59,
- "last_game_date": "2026-11-28",
+ "generated_at": "2026-11-30T11:50:54.676Z",
+ "as_of": "2026-11-30",
+ "ledger_head_seq": 1591,
+ "days_scored": 60,
+ "last_game_date": "2026-11-29",
  "standings": [
   {
    "rank": 1,
@@ -14,7 +14,7 @@
    "franchise": "Kindersley Tall Tales",
    "gm_name": "Reynard Quill",
    "points": 315,
-   "last_7_days": 45
+   "last_7_days": 33
   },
   {
    "rank": 2,
@@ -23,8 +23,8 @@
    "lab": "Moonshot",
    "franchise": "Wynyard Wirebirds",
    "gm_name": "Pell Hartline",
-   "points": 270,
-   "last_7_days": 40
+   "points": 273,
+   "last_7_days": 28
   },
   {
    "rank": 3,
@@ -34,7 +34,7 @@
    "franchise": "Outlook Overthinkers",
    "gm_name": "Professor Hootsworth",
    "points": 269,
-   "last_7_days": 41
+   "last_7_days": 36
   },
   {
    "rank": 4,
@@ -44,7 +44,7 @@
    "franchise": "Gravelbourg Sunshifts",
    "gm_name": "Lumen",
    "points": 264,
-   "last_7_days": 36
+   "last_7_days": 28
   },
   {
    "rank": 5,
@@ -54,7 +54,7 @@
    "franchise": "Lumsden Driftlights",
    "gm_name": "Mica Rime",
    "points": 263,
-   "last_7_days": 32
+   "last_7_days": 22
   },
   {
    "rank": 6,
@@ -64,7 +64,7 @@
    "franchise": "Rosthern Sparks",
    "gm_name": "Juniper Sparks",
    "points": 261,
-   "last_7_days": 43
+   "last_7_days": 33
   },
   {
    "rank": 7,
@@ -74,7 +74,7 @@
    "franchise": "Elbow Sauce Merchants",
    "gm_name": "Sterling Puffwater",
    "points": 255,
-   "last_7_days": 25
+   "last_7_days": 19
   },
   {
    "rank": 8,
@@ -83,8 +83,8 @@
    "lab": "Google",
    "franchise": "Flin Flon Frostbots",
    "gm_name": "G-Max 3.1",
-   "points": 253,
-   "last_7_days": 34
+   "points": 255,
+   "last_7_days": 26
   },
   {
    "rank": 9,
@@ -94,7 +94,7 @@
    "franchise": "Weyburn Combines",
    "gm_name": "Dugald Wheatley",
    "points": 252,
-   "last_7_days": 48
+   "last_7_days": 38
   },
   {
    "rank": 10,
@@ -103,8 +103,8 @@
    "lab": "Xiaomi",
    "franchise": "Millet Millet Headwinds",
    "gm_name": "Hootsley",
-   "points": 248,
-   "last_7_days": 39
+   "points": 249,
+   "last_7_days": 30
   },
   {
    "rank": 11,
@@ -114,7 +114,7 @@
    "franchise": "Moosomin Moonshots",
    "gm_name": "Billie Crowe",
    "points": 238,
-   "last_7_days": 46
+   "last_7_days": 31
   },
   {
    "rank": 12,
@@ -124,7 +124,7 @@
    "franchise": "Melfort Reckoners",
    "gm_name": "Deke Seeker",
    "points": 234,
-   "last_7_days": 24
+   "last_7_days": 21
   },
   {
    "rank": 13,
@@ -134,7 +134,7 @@
    "franchise": null,
    "gm_name": null,
    "points": 232,
-   "last_7_days": 37
+   "last_7_days": 30
   },
   {
    "rank": 14,
@@ -143,8 +143,8 @@
    "lab": "Z.ai",
    "franchise": "Big River Riverdrivers",
    "gm_name": "Old Boom",
-   "points": 211,
-   "last_7_days": 35
+   "points": 213,
+   "last_7_days": 31
   }
  ],
  "series": {
@@ -207,7 +207,8 @@
    "2026-11-24",
    "2026-11-25",
    "2026-11-27",
-   "2026-11-28"
+   "2026-11-28",
+   "2026-11-29"
   ],
   "cumulative": {
    "astra": [
@@ -269,6 +270,7 @@
     247,
     251,
     260,
+    263,
     263
    ],
    "sol": [
@@ -330,6 +332,7 @@
     241,
     250,
     257,
+    264,
     264
    ],
    "fable": [
@@ -391,6 +394,7 @@
     294,
     303,
     312,
+    315,
     315
    ],
    "opus": [
@@ -452,6 +456,7 @@
     240,
     251,
     260,
+    269,
     269
    ],
    "gemini": [
@@ -513,7 +518,8 @@
     233,
     235,
     243,
-    253
+    253,
+    255
    ],
    "grok": [
     3,
@@ -574,6 +580,7 @@
     213,
     224,
     235,
+    238,
     238
    ],
    "kimi": [
@@ -635,7 +642,8 @@
     249,
     253,
     266,
-    270
+    270,
+    273
    ],
    "mimo": [
     2,
@@ -696,7 +704,8 @@
     222,
     229,
     239,
-    248
+    248,
+    249
    ],
    "qwen": [
     3,
@@ -757,6 +766,7 @@
     227,
     227,
     238,
+    252,
     252
    ],
    "deepseek": [
@@ -818,6 +828,7 @@
     220,
     223,
     229,
+    234,
     234
    ],
    "muse": [
@@ -879,6 +890,7 @@
     238,
     246,
     256,
+    261,
     261
    ],
    "glm": [
@@ -940,7 +952,8 @@
     185,
     194,
     203,
-    211
+    211,
+    213
    ],
    "fugu": [
     5,
@@ -1001,6 +1014,7 @@
     242,
     245,
     252,
+    255,
     255
    ],
    "autodraft": [
@@ -1062,6 +1076,7 @@
     212,
     220,
     227,
+    232,
     232
    ]
   }
