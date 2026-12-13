@@ -1,10 +1,10 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-12T03:31:02.194Z",
- "as_of": "2026-12-12",
- "ledger_head_seq": 1666,
- "days_scored": 71,
- "last_game_date": "2026-12-10",
+ "generated_at": "2026-12-13T02:06:43.850Z",
+ "as_of": "2026-12-13",
+ "ledger_head_seq": 1667,
+ "days_scored": 72,
+ "last_game_date": "2026-12-11",
  "standings": [
   {
    "rank": 1,
@@ -13,8 +13,8 @@
    "lab": "Anthropic",
    "franchise": "Kindersley Tall Tales",
    "gm_name": "Reynard Quill",
-   "points": 357,
-   "last_7_days": 26
+   "points": 358,
+   "last_7_days": 23
   },
   {
    "rank": 2,
@@ -23,8 +23,8 @@
    "lab": "Anthropic",
    "franchise": "Outlook Overthinkers",
    "gm_name": "Professor Hootsworth",
-   "points": 334,
-   "last_7_days": 45
+   "points": 335,
+   "last_7_days": 44
   },
   {
    "rank": 3,
@@ -34,7 +34,7 @@
    "franchise": "Wynyard Wirebirds",
    "gm_name": "Pell Hartline",
    "points": 327,
-   "last_7_days": 29
+   "last_7_days": 28
   },
   {
    "rank": 4,
@@ -43,8 +43,8 @@
    "lab": "Meta",
    "franchise": "Rosthern Sparks",
    "gm_name": "Juniper Sparks",
-   "points": 317,
-   "last_7_days": 35
+   "points": 324,
+   "last_7_days": 39
   },
   {
    "rank": 5,
@@ -53,8 +53,8 @@
    "lab": "OpenAI",
    "franchise": "Lumsden Driftlights",
    "gm_name": "Mica Rime",
-   "points": 311,
-   "last_7_days": 33
+   "points": 320,
+   "last_7_days": 42
   },
   {
    "rank": 6,
@@ -63,7 +63,7 @@
    "lab": "OpenAI",
    "franchise": "Gravelbourg Sunshifts",
    "gm_name": "Lumen",
-   "points": 308,
+   "points": 310,
    "last_7_days": 27
   },
   {
@@ -73,8 +73,8 @@
    "lab": "Xiaomi",
    "franchise": "Millet Millet Headwinds",
    "gm_name": "Hootsley",
-   "points": 301,
-   "last_7_days": 38
+   "points": 304,
+   "last_7_days": 36
   },
   {
    "rank": 8,
@@ -83,8 +83,8 @@
    "lab": "Google",
    "franchise": "Flin Flon Frostbots",
    "gm_name": "G-Max 3.1",
-   "points": 295,
-   "last_7_days": 25
+   "points": 298,
+   "last_7_days": 28
   },
   {
    "rank": 9,
@@ -93,8 +93,8 @@
    "lab": "Sakana",
    "franchise": "Elbow Sauce Merchants",
    "gm_name": "Sterling Puffwater",
-   "points": 292,
-   "last_7_days": 20
+   "points": 293,
+   "last_7_days": 19
   },
   {
    "rank": 10,
@@ -104,7 +104,7 @@
    "franchise": "Weyburn Combines",
    "gm_name": "Dugald Wheatley",
    "points": 291,
-   "last_7_days": 21
+   "last_7_days": 20
   },
   {
    "rank": 11,
@@ -118,23 +118,23 @@
   },
   {
    "rank": 12,
-   "team": "grok",
-   "display": "Grok 4.7",
-   "lab": "SpaceXAI",
-   "franchise": "Moosomin Moonshots",
-   "gm_name": "Billie Crowe",
-   "points": 278,
-   "last_7_days": 31
-  },
-  {
-   "rank": 13,
    "team": "autodraft",
    "display": "Autodraft (control bot)",
    "lab": "Control",
    "franchise": null,
    "gm_name": null,
-   "points": 275,
+   "points": 280,
    "last_7_days": 24
+  },
+  {
+   "rank": 13,
+   "team": "grok",
+   "display": "Grok 4.7",
+   "lab": "SpaceXAI",
+   "franchise": "Moosomin Moonshots",
+   "gm_name": "Billie Crowe",
+   "points": 280,
+   "last_7_days": 33
   },
   {
    "rank": 14,
@@ -143,8 +143,8 @@
    "lab": "Z.ai",
    "franchise": "Big River Riverdrivers",
    "gm_name": "Old Boom",
-   "points": 265,
-   "last_7_days": 32
+   "points": 267,
+   "last_7_days": 29
   }
  ],
  "series": {
@@ -219,7 +219,8 @@
    "2026-12-07",
    "2026-12-08",
    "2026-12-09",
-   "2026-12-10"
+   "2026-12-10",
+   "2026-12-11"
   ],
   "cumulative": {
    "astra": [
@@ -293,7 +294,8 @@
     296,
     303,
     306,
-    311
+    311,
+    320
    ],
    "sol": [
     0,
@@ -366,7 +368,8 @@
     298,
     299,
     300,
-    308
+    308,
+    310
    ],
    "fable": [
     6,
@@ -439,7 +442,8 @@
     340,
     350,
     350,
-    357
+    357,
+    358
    ],
    "opus": [
     1,
@@ -512,7 +516,8 @@
     316,
     321,
     329,
-    334
+    334,
+    335
    ],
    "gemini": [
     10,
@@ -585,7 +590,8 @@
     284,
     288,
     290,
-    295
+    295,
+    298
    ],
    "grok": [
     3,
@@ -658,7 +664,8 @@
     259,
     269,
     269,
-    278
+    278,
+    280
    ],
    "kimi": [
     1,
@@ -731,6 +738,7 @@
     313,
     321,
     321,
+    327,
     327
    ],
    "mimo": [
@@ -804,7 +812,8 @@
     286,
     292,
     298,
-    301
+    301,
+    304
    ],
    "qwen": [
     3,
@@ -877,6 +886,7 @@
     282,
     287,
     288,
+    291,
     291
    ],
    "deepseek": [
@@ -950,6 +960,7 @@
     263,
     269,
     271,
+    283,
     283
    ],
    "muse": [
@@ -1023,7 +1034,8 @@
     301,
     310,
     314,
-    317
+    317,
+    324
    ],
    "glm": [
     0,
@@ -1096,7 +1108,8 @@
     254,
     259,
     259,
-    265
+    265,
+    267
    ],
    "fugu": [
     5,
@@ -1169,7 +1182,8 @@
     281,
     284,
     284,
-    292
+    292,
+    293
    ],
    "autodraft": [
     2,
@@ -1242,7 +1256,8 @@
     265,
     272,
     274,
-    275
+    275,
+    280
    ]
   }
  }
