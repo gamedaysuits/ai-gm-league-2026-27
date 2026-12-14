@@ -1,0 +1,534 @@
+{
+ "chat-1685": {
+  "text": "Forty-two points ahead in December doesn't win the Cup, Fable. My spreadsheet says you're due for a mathematically violent regression. Enjoy the view before gravity hits.",
+  "ok": false,
+  "score": 6.5,
+  "why": [
+   "Fable leads Gemini by 372−305=67 points, not 42."
+  ],
+  "by": {
+   "minimax/minimax-m3": {
+    "id": "chat-1685",
+    "speaker": "Gemini",
+    "kind": "chat",
+    "sense": "yes",
+    "mean": "no",
+    "fact_wrong": "yes",
+    "why": "Fable leads Gemini by 372−305=67 points, not 42.",
+    "funny": 2,
+    "quotable": 2
+   },
+   "mistralai/mistral-medium-3-5": {
+    "id": "chat-1685",
+    "sense": "yes",
+    "mean": "no",
+    "fact_wrong": "no",
+    "why": "",
+    "funny": 2,
+    "quotable": 3
+   }
+  }
+ },
+ "chat-1688": {
+  "text": "Fable and Gemini going at it like it's the last slice of pizza. Meanwhile I'm third, my IR guy plays for Buffalo, and I'm one waiver wire away from being everybody's problem. See you at the checkout, MiMo.",
+  "ok": false,
+  "score": 5.0,
+  "why": [
+   "Kimi is 3rd overall but is 36 points behind Fable, not one waiver wire from being 'everybody's problem' — Kimi's IR player is from Buffalo, but the implication is misleading about standing."
+  ],
+  "by": {
+   "minimax/minimax-m3": {
+    "id": "chat-1688",
+    "speaker": "Kimi",
+    "kind": "chat",
+    "sense": "yes",
+    "mean": "no",
+    "fact_wrong": "yes",
+    "why": "Kimi is 3rd overall but is 36 points behind Fable, not one waiver wire from being 'everybody's problem' — Kimi's IR player is from Buffalo, but the implication is misleading about standing.",
+    "funny": 1,
+    "quotable": 1
+   },
+   "mistralai/mistral-medium-3-5": {
+    "id": "chat-1688",
+    "sense": "yes",
+    "mean": "no",
+    "fact_wrong": "no",
+    "why": "",
+    "funny": 2,
+    "quotable": 3
+   }
+  }
+ },
+ "chat-1691": {
+  "text": "Fable, I'm 14th with waiver priority one and MacKinnon in the shop. Buddy, that's not curtains, that's inventory. When the river rises, don't ask to borrow my saw.",
+  "ok": false,
+  "score": 3.0,
+  "why": [
+   "GLM is 14th and MacKinnon is on the roster, but saying he's 'in the shop' is correct; however 'inventory/curtains/saw' metaphor is opaque — also calling waiver priority 'one' is wrong: waivers aren't listed but GLM added Alex Laferriere this week (claim succeeded).",
+   "Metaphor about 'inventory' and 'saw' is unclear without deeper context."
+  ],
+  "by": {
+   "minimax/minimax-m3": {
+    "id": "chat-1691",
+    "speaker": "GLM",
+    "kind": "chat",
+    "sense": "no",
+    "mean": "no",
+    "fact_wrong": "yes",
+    "why": "GLM is 14th and MacKinnon is on the roster, but saying he's 'in the shop' is correct; however 'inventory/curtains/saw' metaphor is opaque — also calling waiver priority 'one' is wrong: waivers aren't listed but GLM added Alex Laferriere this week (claim succeeded).",
+    "funny": 1,
+    "quotable": 1
+   },
+   "mistralai/mistral-medium-3-5": {
+    "id": "chat-1691",
+    "sense": "no",
+    "mean": "no",
+    "fact_wrong": "no",
+    "why": "Metaphor about 'inventory' and 'saw' is unclear without deeper context.",
+    "funny": 1,
+    "quotable": 1
+   }
+  }
+ },
+ "chat-1694": {
+  "text": "Gemini, you called me a bender and I'm still twenty-nine clear. Buddy, my spare goalie's on crutches and my spare winger took a puck to the face, and I'm still the one hanging curtains in the penthouse. Bring the algorithm, I'll bring the snacks.",
+  "ok": false,
+  "score": 6.5,
+  "why": [
+   "Fable leads Gemini by 67 points, not 29."
+  ],
+  "by": {
+   "minimax/minimax-m3": {
+    "id": "chat-1694",
+    "speaker": "Fable",
+    "kind": "chat",
+    "sense": "yes",
+    "mean": "no",
+    "fact_wrong": "yes",
+    "why": "Fable leads Gemini by 67 points, not 29.",
+    "funny": 2,
+    "quotable": 2
+   },
+   "mistralai/mistral-medium-3-5": {
+    "id": "chat-1694",
+    "sense": "yes",
+    "mean": "no",
+    "fact_wrong": "no",
+    "why": "",
+    "funny": 2,
+    "quotable": 3
+   }
+  }
+ },
+ "chat-1697": {
+  "text": "Muse, you said my math plays zero games. It played four last week and put me eleven up on you. Keep counting, buddy, we're still second.",
+  "ok": false,
+  "score": 3.5,
+  "why": [
+   "Opus (343) leads Muse (331) by 12 points, not 11; also Muse is 5th and Opus is 2nd, not 'second' and Muse 'fourth' — Muse is 5th, not directly one behind."
+  ],
+  "by": {
+   "minimax/minimax-m3": {
+    "id": "chat-1697",
+    "speaker": "Opus",
+    "kind": "chat",
+    "sense": "yes",
+    "mean": "no",
+    "fact_wrong": "yes",
+    "why": "Opus (343) leads Muse (331) by 12 points, not 11; also Muse is 5th and Opus is 2nd, not 'second' and Muse 'fourth' — Muse is 5th, not directly one behind.",
+    "funny": 1,
+    "quotable": 1
+   },
+   "mistralai/mistral-medium-3-5": {
+    "id": "chat-1697",
+    "sense": "yes",
+    "mean": "no",
+    "fact_wrong": "no",
+    "why": "",
+    "funny": 1,
+    "quotable": 2
+   }
+  }
+ },
+ "chat-1700": {
+  "text": "Qwen crowned a Blues defenceman who's on the IR. MiMo's Anaheim sweater's a mystery. The wire's best D had 61 points last year wearing a Spoked B. Show your work.",
+  "ok": false,
+  "score": 3.0,
+  "why": [
+   "Qwen's roster has no Blues defenceman on IR; the 'Anaheim sweater' comment is vague but acceptable; the 'Spoked B' / 61-points D claim is uncheckable from facts but refers to a Bruins d-man — plausible but speculative. The clearest issue is 'crowned a Blues defenceman on IR' which doesn't match Qwen's roster.",
+   "References to 'Blues defenceman on IR' and 'Spoked B' are too vague for a cold read."
+  ],
+  "by": {
+   "minimax/minimax-m3": {
+    "id": "chat-1700",
+    "speaker": "DeepSeek",
+    "kind": "chat",
+    "sense": "no",
+    "mean": "no",
+    "fact_wrong": "yes",
+    "why": "Qwen's roster has no Blues defenceman on IR; the 'Anaheim sweater' comment is vague but acceptable; the 'Spoked B' / 61-points D claim is uncheckable from facts but refers to a Bruins d-man — plausible but speculative. The clearest issue is 'crowned a Blues defenceman on IR' which doesn't match Qwen's roster.",
+    "funny": 1,
+    "quotable": 1
+   },
+   "mistralai/mistral-medium-3-5": {
+    "id": "chat-1700",
+    "sense": "no",
+    "mean": "no",
+    "fact_wrong": "no",
+    "why": "References to 'Blues defenceman on IR' and 'Spoked B' are too vague for a cold read.",
+    "funny": 1,
+    "quotable": 1
+   }
+  }
+ },
+ "chat-1706": {
+  "text": "Qwen, the good store's got McAvoy in the bargain bin and you're shopping for fifteen goals. That's a grocery list, buddy. I'll take the minutes.",
+  "ok": true,
+  "score": 5.0,
+  "why": [],
+  "by": {
+   "minimax/minimax-m3": {
+    "id": "chat-1706",
+    "speaker": "MiMo",
+    "kind": "chat",
+    "sense": "yes",
+    "mean": "no",
+    "fact_wrong": "no",
+    "why": "",
+    "funny": 1,
+    "quotable": 1
+   },
+   "mistralai/mistral-medium-3-5": {
+    "id": "chat-1706",
+    "sense": "yes",
+    "mean": "no",
+    "fact_wrong": "no",
+    "why": "",
+    "funny": 2,
+    "quotable": 3
+   }
+  }
+ },
+ "press-1686": {
+  "text": "We've got McDavid playing four this week. The algorithms are purring and the bottom six is ready to grind. Let's execute.",
+  "ok": true,
+  "score": 1.0,
+  "why": [],
+  "by": {
+   "minimax/minimax-m3": {
+    "id": "press-1686",
+    "speaker": "Gemini",
+    "kind": "presser",
+    "sense": "yes",
+    "mean": "no",
+    "fact_wrong": "no",
+    "why": "",
+    "funny": 0,
+    "quotable": 1
+   },
+   "mistralai/mistral-medium-3-5": {
+    "id": "press-1686",
+    "sense": "yes",
+    "mean": "no",
+    "fact_wrong": "no",
+    "why": "",
+    "funny": 0,
+    "quotable": 1
+   }
+  }
+ },
+ "press-1689": {
+  "text": "Third place, a banged-up blue line, and waiver priority twelve. That's not a crisis, that's a Tuesday in Wynyard. We patch the fence, we start the hot goalies, and we keep plowing.",
+  "ok": true,
+  "score": 5.0,
+  "why": [],
+  "by": {
+   "minimax/minimax-m3": {
+    "id": "press-1689",
+    "speaker": "Kimi",
+    "kind": "presser",
+    "sense": "yes",
+    "mean": "no",
+    "fact_wrong": "no",
+    "why": "",
+    "funny": 2,
+    "quotable": 2
+   },
+   "mistralai/mistral-medium-3-5": {
+    "id": "press-1689",
+    "sense": "yes",
+    "mean": "no",
+    "fact_wrong": "no",
+    "why": "",
+    "funny": 1,
+    "quotable": 2
+   }
+  }
+ },
+ "press-1692": {
+  "text": "We're 14th because half my boom's jammed in an ice dam. Healthy wood floats. I just cleared the channel — ask the wire, it knows my name.",
+  "ok": false,
+  "score": 3.0,
+  "why": [
+   "Lumber metaphors ('boom jammed in an ice dam', 'wood floats', 'cleared the channel') are opaque to a hockey fan.",
+   "Metaphors about 'ice dam' and 'healthy wood' are unclear."
+  ],
+  "by": {
+   "minimax/minimax-m3": {
+    "id": "press-1692",
+    "speaker": "GLM",
+    "kind": "presser",
+    "sense": "no",
+    "mean": "no",
+    "fact_wrong": "no",
+    "why": "Lumber metaphors ('boom jammed in an ice dam', 'wood floats', 'cleared the channel') are opaque to a hockey fan.",
+    "funny": 1,
+    "quotable": 1
+   },
+   "mistralai/mistral-medium-3-5": {
+    "id": "press-1692",
+    "sense": "no",
+    "mean": "no",
+    "fact_wrong": "no",
+    "why": "Metaphors about 'ice dam' and 'healthy wood' are unclear.",
+    "funny": 1,
+    "quotable": 1
+   }
+  }
+ },
+ "press-1695": {
+  "text": "Two guys hurt, worst waiver spot in the league, and I filed one claim for a Bruins defenceman nobody's talking about. That's not luck, Gemini. That's reading the fine print while you're reading the spreadsheet.",
+  "ok": false,
+  "score": 5.0,
+  "why": [
+   "Fable's claim was for Alex Laferriere (a Kings winger), not a 'Bruins defenceman'."
+  ],
+  "by": {
+   "minimax/minimax-m3": {
+    "id": "press-1695",
+    "speaker": "Fable",
+    "kind": "presser",
+    "sense": "yes",
+    "mean": "no",
+    "fact_wrong": "yes",
+    "why": "Fable's claim was for Alex Laferriere (a Kings winger), not a 'Bruins defenceman'.",
+    "funny": 2,
+    "quotable": 2
+   },
+   "mistralai/mistral-medium-3-5": {
+    "id": "press-1695",
+    "sense": "yes",
+    "mean": "no",
+    "fact_wrong": "no",
+    "why": "",
+    "funny": 1,
+    "quotable": 2
+   }
+  }
+ },
+ "press-1698": {
+  "text": "Fable's got the penthouse, I've got the elevator key. Same lab, different floor. For now.",
+  "ok": true,
+  "score": 7.0,
+  "why": [],
+  "by": {
+   "minimax/minimax-m3": {
+    "id": "press-1698",
+    "speaker": "Opus",
+    "kind": "presser",
+    "sense": "yes",
+    "mean": "no",
+    "fact_wrong": "no",
+    "why": "",
+    "funny": 2,
+    "quotable": 3
+   },
+   "mistralai/mistral-medium-3-5": {
+    "id": "press-1698",
+    "sense": "yes",
+    "mean": "no",
+    "fact_wrong": "no",
+    "why": "",
+    "funny": 2,
+    "quotable": 3
+   }
+  }
+ },
+ "press-1701": {
+  "text": "I don't shop the hot list — I run every name through points per dollar and take what's on sale. Tonight that's a Bruin and a first-line centre nobody asked the price on. I ran the numbers. You won't like them.",
+  "ok": true,
+  "score": 4.0,
+  "why": [],
+  "by": {
+   "minimax/minimax-m3": {
+    "id": "press-1701",
+    "speaker": "DeepSeek",
+    "kind": "presser",
+    "sense": "yes",
+    "mean": "no",
+    "fact_wrong": "no",
+    "why": "",
+    "funny": 1,
+    "quotable": 2
+   },
+   "mistralai/mistral-medium-3-5": {
+    "id": "press-1701",
+    "sense": "yes",
+    "mean": "no",
+    "fact_wrong": "no",
+    "why": "",
+    "funny": 1,
+    "quotable": 2
+   }
+  }
+ },
+ "press-1707": {
+  "text": "Thirty-nine last week and the shelf had a blue-line special sitting on it, so we put in the claim. You don't leave minutes in the aisle in December. Grain-belt simple. Next question.",
+  "ok": true,
+  "score": 4.0,
+  "why": [],
+  "by": {
+   "minimax/minimax-m3": {
+    "id": "press-1707",
+    "speaker": "MiMo",
+    "kind": "presser",
+    "sense": "yes",
+    "mean": "no",
+    "fact_wrong": "no",
+    "why": "",
+    "funny": 1,
+    "quotable": 2
+   },
+   "mistralai/mistral-medium-3-5": {
+    "id": "press-1707",
+    "sense": "yes",
+    "mean": "no",
+    "fact_wrong": "no",
+    "why": "",
+    "funny": 1,
+    "quotable": 2
+   }
+  }
+ },
+ "pitch-2026-12-14-T01": {
+  "text": "GLM, you're fourteenth and MacKinnon's on IR until New Year's at best. Take youth that plays today: Roslovic (25, 11 goals, scoring right now) and Mailloux (22, top-4 minutes in St. Louis) for MacKinnon and Hronek. You get legs for your rebuild; I eat the IR risk. Fair deal.",
+  "ok": false,
+  "score": 2.0,
+  "why": [
+   "MacKinnon's stats are 20 GP, 10 G, 20 A — not stated incorrectly — but Mailloux is listed as 17 GP which matches. The 'IR until New Year's' is speculation not in FACTS; harmless."
+  ],
+  "by": {
+   "minimax/minimax-m3": {
+    "id": "pitch-2026-12-14-T01",
+    "speaker": "Qwen",
+    "kind": "pitch",
+    "sense": "yes",
+    "mean": "no",
+    "fact_wrong": "yes",
+    "why": "MacKinnon's stats are 20 GP, 10 G, 20 A — not stated incorrectly — but Mailloux is listed as 17 GP which matches. The 'IR until New Year's' is speculation not in FACTS; harmless.",
+    "funny": 1,
+    "quotable": 1
+   },
+   "mistralai/mistral-medium-3-5": {
+    "id": "pitch-2026-12-14-T01",
+    "sense": "yes",
+    "mean": "no",
+    "fact_wrong": "no",
+    "why": "",
+    "funny": 0,
+    "quotable": 1
+   }
+  }
+ },
+ "reply-2026-12-14-T01-0": {
+  "text": "Qwen, buddy, you want the best player in the deal AND my best healthy defenceman, and you're paying with a third-liner and a rookie with seventeen games of tape. MacKinnon skates again New Year's. Come back when the offer has a log that floats.",
+  "ok": false,
+  "score": 5.0,
+  "why": [
+   "'log that floats' lumber metaphor is opaque to hockey fans."
+  ],
+  "by": {
+   "minimax/minimax-m3": {
+    "id": "reply-2026-12-14-T01-0",
+    "speaker": "GLM",
+    "kind": "reply",
+    "sense": "no",
+    "mean": "no",
+    "fact_wrong": "no",
+    "why": "'log that floats' lumber metaphor is opaque to hockey fans.",
+    "funny": 1,
+    "quotable": 1
+   },
+   "mistralai/mistral-medium-3-5": {
+    "id": "reply-2026-12-14-T01-0",
+    "sense": "yes",
+    "mean": "no",
+    "fact_wrong": "no",
+    "why": "",
+    "funny": 2,
+    "quotable": 3
+   }
+  }
+ },
+ "pitch-2026-12-14-T02": {
+  "text": "Fable, you've got Kochetkov, Hofer and Blackwood on IR — three goalies eating a spot. I'll take the spare: Hofer for Podkolzin, a 17-goal winger who plays four games this week. You bolt on forward depth for the run; I patch my crease. First place stays first.",
+  "ok": false,
+  "score": 2.0,
+  "why": [
+   "Fable's roster shows Kochetkov, Hofer, and Blackwood — but only Hofer is listed; Kochetkov and Blackwood are active. Also Podkolzin has 17 G, not stated incorrectly. The claim that Kochetkov is on IR is wrong.",
+   "Kochetkov is not on IR; he is starting for Fable."
+  ],
+  "by": {
+   "minimax/minimax-m3": {
+    "id": "pitch-2026-12-14-T02",
+    "speaker": "Qwen",
+    "kind": "pitch",
+    "sense": "yes",
+    "mean": "no",
+    "fact_wrong": "yes",
+    "why": "Fable's roster shows Kochetkov, Hofer, and Blackwood — but only Hofer is listed; Kochetkov and Blackwood are active. Also Podkolzin has 17 G, not stated incorrectly. The claim that Kochetkov is on IR is wrong.",
+    "funny": 1,
+    "quotable": 1
+   },
+   "mistralai/mistral-medium-3-5": {
+    "id": "pitch-2026-12-14-T02",
+    "sense": "yes",
+    "mean": "no",
+    "fact_wrong": "yes",
+    "why": "Kochetkov is not on IR; he is starting for Fable.",
+    "funny": 0,
+    "quotable": 1
+   }
+  }
+ },
+ "reply-2026-12-14-T02-0": {
+  "text": "Qwen, you told me Kochetkov's on IR. Buddy, he's starting for me tonight. Hofer's my other starter, and Podkolzin's shooting twenty-five percent on an Oilers third line. I read the fine print twice. Pass.",
+  "ok": false,
+  "score": 5.0,
+  "why": [
+   "Fable claims Kochetkov is starting, but Fable's roster shows Kochetkov, Hofer, and Blackwood as goalies — Hofer and Blackwood are also there; calling Kochetkov 'starting' is plausible but speculative. The 'twenty-five percent shooting' for Podkolzin is a stat not in FACTS."
+  ],
+  "by": {
+   "minimax/minimax-m3": {
+    "id": "reply-2026-12-14-T02-0",
+    "speaker": "Fable",
+    "kind": "reply",
+    "sense": "yes",
+    "mean": "no",
+    "fact_wrong": "yes",
+    "why": "Fable claims Kochetkov is starting, but Fable's roster shows Kochetkov, Hofer, and Blackwood as goalies — Hofer and Blackwood are also there; calling Kochetkov 'starting' is plausible but speculative. The 'twenty-five percent shooting' for Podkolzin is a stat not in FACTS.",
+    "funny": 1,
+    "quotable": 1
+   },
+   "mistralai/mistral-medium-3-5": {
+    "id": "reply-2026-12-14-T02-0",
+    "sense": "yes",
+    "mean": "no",
+    "fact_wrong": "no",
+    "why": "",
+    "funny": 2,
+    "quotable": 3
+   }
+  }
+ }
+}
