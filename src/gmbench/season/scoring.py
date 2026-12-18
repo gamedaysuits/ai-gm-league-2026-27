@@ -1,5 +1,10 @@
 """Fantasy scoring engine: NHL per-game stat lines -> league fantasy points.
 
+DECEMBER 2026: the stats REST reports described below began rejecting every
+filter on Dec 17 2026, so :func:`fetch_game_lines` now reads gamecenter
+boxscores and :func:`fetch_season_totals` sums club-stats from api-web.nhle.com.
+The notes below describe the old source and are kept for the history tests.
+
 Source: the NHL stats REST "summary" reports in per-game mode
 (``isAggregate=false&isGame=true``), one bulk call each for skaters and goalies
 over a date window. Goalie wins, losses, OT losses and shutouts are the NHL's
@@ -42,6 +47,8 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from gmbench.config import load_config
 
 STATS_BASE = "https://api.nhle.com/stats/rest/en"
+WEB_BASE = "https://api-web.nhle.com/v1"
+FINISHED = frozenset({"OFF", "FINAL"})
 RESULT_WINDOW = 10_000  # hard row window of the stats REST API (see module docstring)
 PRESEASON, REGULAR, PLAYOFFS = 1, 2, 3
 
@@ -147,20 +154,26 @@ def fetch_game_lines(
 ) -> list[GameLine]:
     """Every skater and goalie line for NHL games dated start_date..end_date (inclusive).
 
-    Uses two bulk requests, one per report. More are needed only if a report
-    fills the API's 10,000-row window. ``fantasy_points`` uses ``scoring``
-    (default: this league's rules). Lines are sorted by (game_date, game_id,
-    group, player_id).
+    Since Dec 17 2026 the stats REST summary reports reject every filter
+    ("Unsupported request"), so lines come from the gamecenter boxscores:
+    one scoreboard call per day, then one boxscore per finished game.
+    ``fantasy_points`` uses ``scoring`` (default: this league's rules). Lines
+    are sorted by (game_date, game_id, group, player_id).
     """
     start, end = _iso_date(start_date), _iso_date(end_date)
     if start > end:
         raise ValueError(f"start_date {start} is after end_date {end}")
     rules = league_scoring() if scoring is None else scoring
-    where = f'gameDate>="{start}" and gameDate<="{end}" and gameTypeId={int(game_type)}'
+    lines: list[GameLine] = []
     with _http(client) as http:
-        skaters = _fetch_per_game(http, "skater", where)
-        goalies = _fetch_per_game(http, "goalie", where)
-    lines = [_skater_line(r) for r in skaters] + [_goalie_line(r) for r in goalies]
+        day = date.fromisoformat(start)
+        while day.isoformat() <= end:
+            board = _get_json(http, f"{WEB_BASE}/score/{day.isoformat()}", {})
+            for g in board.get("games", []):
+                if g.get("gameType") == game_type and g.get("gameState") in FINISHED:
+                    box = _get_json(http, f"{WEB_BASE}/gamecenter/{g['id']}/boxscore", {})
+                    lines.extend(_boxscore_lines(box, game_type))
+            day = date.fromordinal(day.toordinal() + 1)
     scored = [ln.model_copy(update={"fantasy_points": fantasy_points(ln, rules)}) for ln in lines]
     scored.sort(key=lambda ln: (ln.game_date, ln.game_id, ln.group, ln.player_id))
     return scored
@@ -169,40 +182,35 @@ def fetch_game_lines(
 def fetch_season_totals(
     season: str | int, game_type: int = REGULAR, *, client: httpx.Client | None = None
 ) -> dict[int, PlayerTotal]:
-    """The NHL's season aggregates per player (``isGame=false``), keyed by player ID."""
-    where = f"seasonId={int(season)} and gameTypeId={int(game_type)}"
-    params = {"isAggregate": "false", "isGame": "false", "start": 0, "limit": -1,
-              "sort": json.dumps([{"property": "playerId", "direction": "ASC"}]), "cayenneExp": where}
-    totals: dict[int, PlayerTotal] = {}
+    """Season totals per player, keyed by player ID, summed over every club's club-stats.
+
+    (The stats REST season report stopped accepting filters on Dec 17 2026.)
+    A player traded mid-season appears under each club; his rows are added up.
+    """
+    totals: dict[int, dict[str, Any]] = {}
     with _http(client) as http:
-        for report in ("skater", "goalie"):
-            # Since Nov 2026 the API caps every page at 100 rows, even with limit=-1,
-            # so walk the offset until we have `total` rows (one season is < 1,000 players).
-            rows: list[dict[str, Any]] = []
-            while True:
-                payload = _get_json(http, f"{STATS_BASE}/{report}/summary", {**params, "start": len(rows)})
-                page, total = payload["data"], int(payload.get("total") or 0)
-                rows.extend(page)
-                if not page or len(rows) >= total:
-                    break
-                if len(rows) >= RESULT_WINDOW:
-                    raise RuntimeError(f"{report} season totals exceed the {RESULT_WINDOW}-row window")
-            if len(rows) < total or len({r["playerId"] for r in rows}) != len(rows):
-                raise RuntimeError(f"{report} season totals incomplete: {len(rows)} rows of {total}")
-            for r in rows:
-                stat = {k: r.get(k) or 0 for k in ("gamesPlayed", "goals", "assists")}
-                if report == "goalie":
-                    decisions = {"win": r.get("wins") or 0, "loss": r.get("losses") or 0,
-                                 "otl": r.get("otLosses") or 0, "shutout": r.get("shutouts") or 0}
-                    name, position = r["goalieFullName"], "G"
-                else:
-                    decisions, name, position = {}, r["skaterFullName"], r["positionCode"]
-                totals[r["playerId"]] = PlayerTotal(
-                    player_id=r["playerId"], name=name, group=report, position=position,
-                    teams=r.get("teamAbbrevs") or "", gp=stat["gamesPlayed"],
-                    goals=stat["goals"], assists=stat["assists"], **decisions,
-                )
-    return totals
+        standings = _get_json(http, f"{WEB_BASE}/standings/now", {})
+        clubs = sorted({t["teamAbbrev"]["default"] for t in standings["standings"]})
+        for club in clubs:
+            payload = _get_json(http, f"{WEB_BASE}/club-stats/{club}/{int(season)}/{int(game_type)}", {})
+            for report, rows in (("skater", payload.get("skaters", [])), ("goalie", payload.get("goalies", []))):
+                for r in rows:
+                    t = totals.setdefault(r["playerId"], {
+                        "player_id": r["playerId"], "group": report,
+                        "name": f"{r['firstName']['default']} {r['lastName']['default']}",
+                        "position": "G" if report == "goalie" else r.get("positionCode", ""),
+                        "clubs": [], **dict.fromkeys(TOTAL_FIELDS, 0),
+                    })
+                    t["clubs"].append(club)
+                    t["gp"] += r.get("gamesPlayed") or 0
+                    t["goals"] += r.get("goals") or 0
+                    t["assists"] += r.get("assists") or 0
+                    if report == "goalie":
+                        t["win"] += r.get("wins") or 0
+                        t["loss"] += r.get("losses") or 0
+                        t["otl"] += r.get("overtimeLosses") or 0
+                        t["shutout"] += r.get("shutouts") or 0
+    return {pid: PlayerTotal(teams=",".join(t.pop("clubs")), **t) for pid, t in totals.items()}
 
 
 def sum_lines(lines: Iterable[GameLine]) -> dict[int, dict[str, int]]:
@@ -255,7 +263,7 @@ def _http(client: httpx.Client | None) -> Iterator[httpx.Client]:
     if client is not None:
         yield client
         return
-    with httpx.Client(timeout=HTTP_TIMEOUT_S, headers={"Accept": "application/json"}) as own:
+    with httpx.Client(timeout=HTTP_TIMEOUT_S, headers={"Accept": "application/json"}, follow_redirects=True) as own:
         yield own
 
 
@@ -279,42 +287,37 @@ def _get_json(http: httpx.Client, url: str, params: Mapping[str, Any]) -> Any:
     raise AssertionError("unreachable")
 
 
-def _fetch_per_game(http: httpx.Client, report: str, where: str) -> list[dict[str, Any]]:
-    """All per-game rows of one summary report, sorted by (gameId, playerId)."""
-    rows: dict[tuple[int, int], dict[str, Any]] = {}
-    cursor: int | None = None
-    while True:
-        cayenne = where if cursor is None else f"{where} and gameId>={cursor}"
-        payload = _get_json(http, f"{STATS_BASE}/{report}/summary", {
-            "isAggregate": "false", "isGame": "true", "start": 0, "limit": -1,
-            "sort": _SORT, "cayenneExp": cayenne,
-        })
-        page = payload["data"]
-        keys = [(r["gameId"], r["playerId"]) for r in page]
-        rows.update(zip(keys, page))
-        truncated = bool(page) and (len(page) >= RESULT_WINDOW or len(page) < int(payload.get("total") or 0))
-        if not truncated:
-            return [rows[k] for k in sorted(rows)]
-        if keys != sorted(keys):
-            raise RuntimeError(f"{report} rows are not sorted by (gameId, playerId); cannot page past the window")
-        if cursor is not None and keys[-1][0] <= cursor:
-            raise RuntimeError(f"{report} paging made no progress at gameId {cursor}")
-        cursor = keys[-1][0]
+def _played(toi: str | None) -> bool:
+    return bool(toi) and toi.replace(":", "").strip("0") != ""
 
 
-def _skater_line(r: Mapping[str, Any]) -> GameLine:
-    return GameLine(
-        game_date=str(r["gameDate"])[:10], game_id=r["gameId"], player_id=r["playerId"],
-        team=r["teamAbbrev"], group="skater",
-        goals=r.get("goals") or 0, assists=r.get("assists") or 0,
-    )
+def _boxscore_lines(box: Mapping[str, Any], game_type: int) -> list[GameLine]:
+    """Skater and goalie lines from one gamecenter boxscore.
 
-
-def _goalie_line(r: Mapping[str, Any]) -> GameLine:
-    return GameLine(
-        game_date=str(r["gameDate"])[:10], game_id=r["gameId"], player_id=r["playerId"],
-        team=r["teamAbbrev"], group="goalie",
-        goals=r.get("goals") or 0, assists=r.get("assists") or 0,
-        win=r.get("wins") or 0, loss=r.get("losses") or 0,
-        otl=r.get("otLosses") or 0, shutout=r.get("shutouts") or 0,
-    )
+    Skaters: every dressed skater (as the stats report counted them). Goalies:
+    only those with ice time. Decisions come from the boxscore ``decision``
+    (W / L / O); in the playoffs an OT loss is a loss. A shutout is credited
+    to the winning goalie when he was his team's only goalie and allowed no
+    goals (shootout goals are not goals against), so a 1-0 OT win is W + SO
+    and a shared shutout credits no one.
+    """
+    out: list[GameLine] = []
+    game_date, game_id = str(box["gameDate"])[:10], int(box["id"])
+    for side in ("awayTeam", "homeTeam"):
+        team = box[side]["abbrev"]
+        stats = box["playerByGameStats"][side]
+        for r in [*stats.get("forwards", []), *stats.get("defense", [])]:
+            out.append(GameLine(game_date=game_date, game_id=game_id, player_id=r["playerId"], team=team,
+                                group="skater", goals=r.get("goals") or 0, assists=r.get("assists") or 0))
+        goalies = [r for r in stats.get("goalies", []) if _played(r.get("toi"))]
+        for r in goalies:
+            decision = r.get("decision")
+            otl = decision == "O" and game_type != PLAYOFFS
+            win = decision == "W"
+            out.append(GameLine(
+                game_date=game_date, game_id=game_id, player_id=r["playerId"], team=team, group="goalie",
+                goals=r.get("goals") or 0, assists=r.get("assists") or 0,
+                win=int(win), loss=int(decision == "L" or (decision == "O" and not otl)), otl=int(otl),
+                shutout=int(win and len(goalies) == 1 and (r.get("goalsAgainst") or 0) == 0),
+            ))
+    return out

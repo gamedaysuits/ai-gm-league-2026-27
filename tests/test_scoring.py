@@ -2,14 +2,20 @@
 from __future__ import annotations
 
 import re
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import urlparse
 
 import httpx
 import pytest
 from pydantic import ValidationError
 
 from gmbench.season import scoring as sc
-from gmbench.season.scoring import GameLine, PlayerTotal, fantasy_points, fetch_game_lines, reconcile
+from gmbench.season.scoring import (
+    GameLine,
+    PlayerTotal,
+    fantasy_points,
+    fetch_game_lines,
+    reconcile,
+)
 
 LEAGUE = {"skater": {"goal": 1, "assist": 1}, "goalie": {"win": 2, "otl": 1, "shutout": 2}}
 PLAYOFF_POOL_2026 = {"skater": {"goal": 1, "assist": 1}, "goalie": {"win": 1, "shutout": 2}}
@@ -102,119 +108,121 @@ def test_gameline_rejects_impossible_lines(bad):
         GameLine(**{**base, **bad})
 
 
-# --- fetch_game_lines against a fake NHL stats API ----------------------------
+# --- fetch_game_lines against a fake NHL gamecenter API ----------------------
 
 
-def _skater_row(game_id, player_id, goals=0, assists=0, team="EDM", date="2026-10-08"):
-    return {"gameDate": date, "gameId": game_id, "playerId": player_id, "teamAbbrev": team,
-            "positionCode": "C", "goals": goals, "assists": assists, "gamesPlayed": 1}
+def _sk(player_id, goals=0, assists=0):
+    return {"playerId": player_id, "position": "C", "goals": goals, "assists": assists, "toi": "15:00"}
 
 
-def _goalie_row(game_id, player_id, team="TBL", date="2026-10-08", **stats):
-    row = {"gameDate": date, "gameId": game_id, "playerId": player_id, "teamAbbrev": team,
-           "goals": 0, "assists": 0, "wins": 0, "losses": 0, "otLosses": 0, "shutouts": 0, "ties": None}
-    return {**row, **stats}
+def _gl(player_id, decision=None, ga=0, toi="60:00", **extra):
+    row = {"playerId": player_id, "position": "G", "goalsAgainst": ga, "toi": toi, **extra}
+    return {**row, "decision": decision} if decision else row
 
 
-class FakeStatsAPI:
-    """Serves per-game summary rows the way the real API does: sorted, capped at a row window."""
+def _game(game_id, date="2026-10-08", game_type=2, state="OFF", away=("EDM", [], []), home=("TBL", [], [])):
+    def side(abbrev, skaters, goalies):
+        return {"abbrev": abbrev}, {"forwards": skaters, "defense": [], "goalies": goalies}
+    (at, ap), (ht, hp) = side(*away), side(*home)
+    return {"id": game_id, "gameDate": date, "gameType": game_type, "gameState": state,
+            "awayTeam": at, "homeTeam": ht, "playerByGameStats": {"awayTeam": ap, "homeTeam": hp}}
 
-    def __init__(self, skaters, goalies, window=sc.RESULT_WINDOW, fail_first=0):
-        self.rows = {"skater": skaters, "goalie": goalies}
-        self.window = window
+
+class FakeWebAPI:
+    """Serves /score/<date> scoreboards and /gamecenter/<id>/boxscore like api-web.nhle.com."""
+
+    def __init__(self, games, fail_first=0):
+        self.games = games
         self.fail_first = fail_first
-        self.requests: list[dict[str, str]] = []
+        self.paths: list[str] = []
 
     def __call__(self, request: httpx.Request) -> httpx.Response:
         if self.fail_first:
             self.fail_first -= 1
             return httpx.Response(503)
-        report = urlparse(str(request.url)).path.split("/")[-2]
-        params = {k: v[0] for k, v in parse_qs(urlparse(str(request.url)).query).items()}
-        self.requests.append({"report": report, **params})
-        rows = sorted(self.rows[report], key=lambda r: (r["gameId"], r["playerId"]))
-        cursor = re.search(r"gameId>=(\d+)", params["cayenneExp"])
-        if cursor:
-            rows = [r for r in rows if r["gameId"] >= int(cursor.group(1))]
-        page = rows[: self.window]
-        return httpx.Response(200, json={"data": page, "total": min(len(rows), self.window)})
+        path = urlparse(str(request.url)).path
+        self.paths.append(path)
+        if m := re.fullmatch(r"/v1/score/(\d{4}-\d{2}-\d{2})", path):
+            day = [g for g in self.games if g["gameDate"] == m.group(1)]
+            return httpx.Response(200, json={"games": [
+                {"id": g["id"], "gameType": g["gameType"], "gameState": g["gameState"]} for g in day]})
+        if m := re.fullmatch(r"/v1/gamecenter/(\d+)/boxscore", path):
+            return httpx.Response(200, json=next(g for g in self.games if g["id"] == int(m.group(1))))
+        return httpx.Response(404)
 
     def client(self) -> httpx.Client:
         return httpx.Client(transport=httpx.MockTransport(self))
 
 
 def test_fetch_game_lines_parses_scores_and_sorts():
-    api = FakeStatsAPI(
-        skaters=[
-            _skater_row(2026020002, 8478402, goals=1, assists=2, date="2026-10-09"),
-            _skater_row(2026020001, 8479318, goals=0, assists=1),
-            _skater_row(2026020001, 8478402, goals=2),
-        ],
-        goalies=[
-            _goalie_row(2026020001, 8476883, wins=1, shutouts=1, assists=1),
-            _goalie_row(2026020001, 8480045, team="EDM", otLosses=1),
-        ],
-    )
+    api = FakeWebAPI([
+        _game(2026030002, date="2026-10-09", game_type=3, away=("EDM", [_sk(8478402, goals=1, assists=2)], [])),
+        _game(2026030001, game_type=3,
+              away=("EDM", [_sk(8479318, assists=1), _sk(8478402, goals=2)], [_gl(8480045, "O", ga=1)]),
+              home=("TBL", [], [_gl(8476883, "W", ga=0, assists=1), _gl(8471000, toi="00:00")])),
+    ])
     lines = fetch_game_lines("2026-10-08", "2026-10-09", sc.PLAYOFFS, scoring=LEAGUE, client=api.client())
 
     assert [(ln.game_id, ln.group, ln.player_id, ln.fantasy_points) for ln in lines] == [
-        (2026020001, "goalie", 8476883, 4),  # W + SO; his assist does not count
-        (2026020001, "goalie", 8480045, 1),  # OTL
-        (2026020001, "skater", 8478402, 2),
-        (2026020001, "skater", 8479318, 1),
-        (2026020002, "skater", 8478402, 3),
+        (2026030001, "goalie", 8476883, 4),  # W + SO; his assist does not count; the backup never played
+        (2026030001, "goalie", 8480045, 0),  # playoff OT loss is a loss
+        (2026030001, "skater", 8478402, 2),
+        (2026030001, "skater", 8479318, 1),
+        (2026030002, "skater", 8478402, 3),
     ]
     assert lines[0].assists == 1  # the raw stat is kept, only the scoring ignores it
-    assert [r["report"] for r in api.requests] == ["skater", "goalie"]  # two bulk calls
-    for req in api.requests:
-        assert req["isAggregate"] == "false" and req["isGame"] == "true"
-        assert req["start"] == "0" and req["limit"] == "-1"
-        assert req["cayenneExp"] == 'gameDate>="2026-10-08" and gameDate<="2026-10-09" and gameTypeId=3'
+    assert lines[1].loss == 1 and lines[1].otl == 0
+    assert api.paths[0] == "/v1/score/2026-10-08" and "/v1/score/2026-10-09" in api.paths
 
 
-def test_fetch_game_lines_pages_past_the_row_window(monkeypatch):
-    monkeypatch.setattr(sc, "RESULT_WINDOW", 4)
-    skaters = [_skater_row(2026020000 + g, 8470000 + p, goals=1) for g in (1, 2, 3) for p in (1, 2, 3)]
-    api = FakeStatsAPI(skaters=skaters, goalies=[], window=4)
+def test_regular_season_ot_loss_shared_shutout_and_unfinished_games():
+    api = FakeWebAPI([
+        _game(2026020001, away=("EDM", [], [_gl(1, "O", ga=1)]), home=("TBL", [], [_gl(2, "W", ga=0, toi="30:00"),
+                                                                                 _gl(3, ga=0, toi="30:00")])),
+        _game(2026020002, state="LIVE", away=("EDM", [_sk(4, goals=1)], [])),
+        _game(2026010003, game_type=1, away=("EDM", [_sk(5, goals=1)], [])),
+    ])
     lines = fetch_game_lines("2026-10-08", "2026-10-08", scoring=LEAGUE, client=api.client())
-
-    assert sorted((ln.game_id, ln.player_id) for ln in lines) == sorted((r["gameId"], r["playerId"]) for r in skaters)
-    cursors = [re.search(r"gameId>=(\d+)", r["cayenneExp"]) for r in api.requests if r["report"] == "skater"]
-    assert [c.group(1) if c else None for c in cursors] == [None, "2026020002", "2026020003"]
+    by_id = {ln.player_id: ln for ln in lines}
+    assert set(by_id) == {1, 2, 3}  # live and preseason games are skipped
+    assert by_id[1].otl == 1 and by_id[1].fantasy_points == 1
+    assert by_id[2].win == 1 and by_id[2].shutout == 0  # a shared shutout credits no one
+    assert by_id[3].win == by_id[3].loss == by_id[3].shutout == 0
 
 
 def test_fetch_game_lines_is_deterministic():
-    rows = [_skater_row(2026020001, p, goals=p % 2) for p in (5, 3, 9, 1)]
-    first = fetch_game_lines("2026-10-08", "2026-10-08", scoring=LEAGUE, client=FakeStatsAPI(rows, []).client())
+    rows = [_sk(p, goals=p % 2) for p in (5, 3, 9, 1)]
+    first = fetch_game_lines("2026-10-08", "2026-10-08", scoring=LEAGUE,
+                             client=FakeWebAPI([_game(2026020001, away=("EDM", rows, []))]).client())
     second = fetch_game_lines("2026-10-08", "2026-10-08", scoring=LEAGUE,
-                              client=FakeStatsAPI(list(reversed(rows)), []).client())
+                              client=FakeWebAPI([_game(2026020001, away=("EDM", rows[::-1], []))]).client())
     assert first == second
     assert [ln.player_id for ln in first] == [1, 3, 5, 9]
 
 
 def test_fetch_game_lines_uses_league_scoring_by_default():
-    api = FakeStatsAPI(skaters=[], goalies=[_goalie_row(2026020001, 8476883, wins=1)])
+    api = FakeWebAPI([_game(2026020001, home=("TBL", [], [_gl(8476883, "W", ga=2)]))])
     [line] = fetch_game_lines("2026-10-08", "2026-10-08", client=api.client())
     assert line.fantasy_points == LEAGUE["goalie"]["win"]
 
 
 def test_transient_errors_are_retried(monkeypatch):
     monkeypatch.setattr(sc.time, "sleep", lambda s: None)
-    api = FakeStatsAPI(skaters=[_skater_row(2026020001, 8478402, goals=1)], goalies=[], fail_first=2)
+    api = FakeWebAPI([_game(2026020001, away=("EDM", [_sk(8478402, goals=1)], []))], fail_first=2)
     lines = fetch_game_lines("2026-10-08", "2026-10-08", scoring=LEAGUE, client=api.client())
     assert len(lines) == 1
 
 
 def test_persistent_errors_raise(monkeypatch):
     monkeypatch.setattr(sc.time, "sleep", lambda s: None)
-    api = FakeStatsAPI(skaters=[], goalies=[], fail_first=99)
+    api = FakeWebAPI([], fail_first=99)
     with pytest.raises(httpx.HTTPStatusError):
         fetch_game_lines("2026-10-08", "2026-10-08", scoring=LEAGUE, client=api.client())
 
 
 def test_reversed_date_window_is_rejected():
     with pytest.raises(ValueError, match="after end_date"):
-        fetch_game_lines("2026-10-09", "2026-10-08", scoring=LEAGUE, client=FakeStatsAPI([], []).client())
+        fetch_game_lines("2026-10-09", "2026-10-08", scoring=LEAGUE, client=FakeWebAPI([]).client())
 
 
 # --- reconcile -----------------------------------------------------------------
