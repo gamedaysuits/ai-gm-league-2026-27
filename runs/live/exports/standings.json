@@ -1,8 +1,8 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-23T17:27:56.276Z",
- "as_of": "2026-12-23",
- "ledger_head_seq": 1750,
+ "generated_at": "2026-12-24T17:22:12.101Z",
+ "as_of": "2026-12-24",
+ "ledger_head_seq": 1751,
  "days_scored": 83,
  "last_game_date": "2026-12-22",
  "standings": [
@@ -103,8 +103,8 @@
    "lab": "Alibaba",
    "franchise": "Weyburn Combines",
    "gm_name": "Dugald Wheatley",
-   "points": 327,
-   "last_7_days": 27
+   "points": 328,
+   "last_7_days": 28
   },
   {
    "rank": 11,
@@ -997,7 +997,7 @@
     315,
     318,
     320,
-    327
+    328
    ],
    "deepseek": [
     0,
